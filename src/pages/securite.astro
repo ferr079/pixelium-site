@@ -271,7 +271,7 @@ const stats = await getBuildStats();
             </div>
             <div class="spec">
               <span class="spec-label">HSTS</span>
-              <span class="spec-value"><code>max-age=31536000; includeSubDomains; preload</code> — HTTPS enforced for 1 year, preload-eligible</span>
+              <span class="spec-value"><code>max-age=31536000; includeSubDomains; preload</code> — HTTPS enforced for 1 year. The domain is on the browsers' built-in HSTS preload list since November 2026, so every name under it must serve valid HTTPS from day one; a daily check watches the header that keeps it there</span>
             </div>
             <div class="spec">
               <span class="spec-label">Headers</span>
