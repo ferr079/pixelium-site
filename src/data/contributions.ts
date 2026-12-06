@@ -34,6 +34,40 @@ export interface Contribution {
 
 export const CONTRIBUTIONS: Contribution[] = [
   {
+    project: 'rtk-ai / rtk',
+    title: {
+      en: 'fix(pnpm): keep the failure reason when pnpm reports it on stdout',
+      fr: "fix(pnpm) : garder la cause de l'échec quand pnpm l'écrit sur stdout",
+    },
+    pr: 'https://github.com/rtk-ai/rtk/pull/4865',
+    prNumber: 4865,
+    issue: 'https://github.com/rtk-ai/rtk/issues/2023',
+    shipped: '2026-10-31',
+    status: 'merged',
+    insight: {
+      en: "On failure, `rtk pnpm install` and `rtk pnpm list` printed stderr only. When pnpm puts the reason on stdout (a policy gate in front of it, every `list --json` error), you got a non-zero exit and no explanation. I took over a stalled PR (#2593, its author credited as co-author) and went through three review rounds with the maintainer, who tests by mutation: real pnpm 9 and 10 output captured as fixtures, whole-line matching, and a guard so an empty filter never prints `ok` for a failed install. Fixes #2023 and #4858 (+556 −3, mostly tests).",
+      fr: "En cas d'échec, `rtk pnpm install` et `rtk pnpm list` n'affichaient que stderr. Quand pnpm écrit la cause sur stdout (un garde-fou placé devant lui, toutes les erreurs de `list --json`), on obtenait un code de sortie non nul et aucune explication. J'ai repris une PR bloquée (#2593, son auteur crédité en co-auteur) et passé trois tours de review avec le mainteneur, qui teste par mutation : vraies sorties de pnpm 9 et 10 capturées en fixtures, correspondance sur la ligne entière, et une garde pour qu'un filtre vide n'affiche jamais `ok` sur une install ratée. Corrige #2023 et #4858 (+556 −3, surtout des tests).",
+    },
+    tags: ['rust', 'cli', 'pnpm', 'testing'],
+  },
+  {
+    project: 'crowdsecurity / hub',
+    title: {
+      en: 'sshd-logs: parse MaxAuthTries exhaustion lines (OpenSSH 9.6+)',
+      fr: "sshd-logs : parser les lignes d'épuisement de MaxAuthTries (OpenSSH 9.6+)",
+    },
+    pr: 'https://github.com/crowdsecurity/hub/pull/1972',
+    prNumber: 1972,
+    issue: 'https://github.com/crowdsecurity/hub/issues/1880',
+    shipped: '2026-10-30',
+    status: 'merged',
+    insight: {
+      en: "When a client exhausts MaxAuthTries, sshd logs a line the CrowdSec parser did not match. For an existing account rejected on public keys, that line is the only trace of the attempt, so the SSH brute-force scenarios never saw it. Reproduced on OpenSSH 9.6 and 10.0 (`sshd` and `sshd-session`). The maintainer's review turned it into a security fix too: the pattern is anchored at both ends, because sshd logs a client's disconnect reason verbatim and an unanchored match would let an attacker get a victim's IP banned. I checked that attack against the parser before and after the anchor (+135 −2).",
+      fr: "Quand un client épuise MaxAuthTries, sshd écrit une ligne que le parser CrowdSec ne reconnaissait pas. Pour un compte existant refusé sur clés publiques, c'est la seule trace de la tentative : les scénarios de brute-force SSH ne la voyaient jamais. Reproduit sur OpenSSH 9.6 et 10.0 (`sshd` et `sshd-session`). La review du mainteneur en a aussi fait un correctif de sécurité : le motif est ancré aux deux bouts, parce que sshd recopie telle quelle la raison de déconnexion envoyée par le client, et un motif non ancré permettait à un attaquant de faire bannir l'IP d'une victime. J'ai vérifié cette attaque sur le parser avant et après l'ancrage (+135 −2).",
+    },
+    tags: ['crowdsec', 'ssh', 'security', 'parser'],
+  },
+  {
     project: 'adriannovegil / awesome-observability',
     title: {
       en: 'add Grafana Alloy to the Logging collectors',
