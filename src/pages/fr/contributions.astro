@@ -6,7 +6,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 
 // Données + synchro de statut : source unique dans src/data/contributions.ts
 // (cf. le commentaire de la version EN — le tableau et liveStatus y étaient dupliqués).
-import { getContributions, getBreakdown } from '../../data/contributions';
+import { getContributions, getBreakdown, NOT_FEATURED } from '../../data/contributions';
 
 const contributions = await getContributions('fr');
 const { merged: mergedCount, openPR: openPRCount, closed: closedCount,
@@ -82,7 +82,7 @@ try {
       const data = await res.json();
       for (const it of data.items ?? []) {
         const key = `${it.repository_url.split('/repos/')[1]}#${it.number}`;
-        if (!featured.has(key)) console.warn(`[contributions] PR mergée non mise en avant : ${key} — ${it.title}`);
+        if (!featured.has(key) && !(key in NOT_FEATURED)) console.warn(`[contributions] PR mergée non mise en avant : ${key} — ${it.title}`);
       }
     }
   }
