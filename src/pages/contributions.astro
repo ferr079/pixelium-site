@@ -8,7 +8,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 // Le tableau était recopié à l'identique ici ET dans fr/contributions.astro, avec
 // liveStatus() dupliqué — donc 2×N appels GitHub par build pour les mêmes PR, et
 // une nouvelle entrée ajoutée d'un seul côté laissait l'autre locale incomplète.
-import { getContributions, getBreakdown } from '../data/contributions';
+import { getContributions, getBreakdown, NOT_FEATURED } from '../data/contributions';
 
 const contributions = await getContributions('en');
 const { merged: mergedCount, openPR: openPRCount, closed: closedCount,
@@ -84,7 +84,7 @@ try {
       const data = await res.json();
       for (const it of data.items ?? []) {
         const key = `${it.repository_url.split('/repos/')[1]}#${it.number}`;
-        if (!featured.has(key)) console.warn(`[contributions] merged PR not featured: ${key} — ${it.title}`);
+        if (!featured.has(key) && !(key in NOT_FEATURED)) console.warn(`[contributions] merged PR not featured: ${key} — ${it.title}`);
       }
     }
   }

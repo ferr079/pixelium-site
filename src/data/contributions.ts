@@ -221,6 +221,20 @@ export const CONTRIBUTIONS: Contribution[] = [
 ];
 
 /**
+ * PR mergées volontairement ABSENTES de la page, avec leur raison. La garde de
+ * complétude des pages EN et FR (« merged PR not featured ») les saute — sans cette
+ * liste, elle sonnait à chaque build pour des cas tranchés, et un avertissement
+ * permanent finit ignoré : le prochain vrai oubli (cf. ProxmoxVE#14996) passerait dedans.
+ * Règle : une PR sur une liste « awesome » est affichée si elle sert la liste (outil
+ * tiers manquant, cf. awesome-observability#94), pas si elle nous sert. Décidé 2026-12-06.
+ * Clé = `owner/repo#N`.
+ */
+export const NOT_FEATURED: Record<string, string> = {
+  'Corsinvest/awesome-proxmox-ve#39': 'ajoute notre propre dépôt pbs-autobackup à la liste — auto-promotion, rien à raconter',
+  'Corsinvest/awesome-proxmox-ve#40': 'ajoute notre propre dépôt homelab-scripts à la liste — auto-promotion, rien à raconter',
+};
+
+/**
  * Build-time status sync — le `status` ci-dessus n'est qu'un fallback. L'état réel
  * de chaque PR est lu sur GitHub au build pour que la page ne dérive pas (cf le
  * billet « Les marqueurs qui mentent »). API injoignable (rate limit, offline) =>
