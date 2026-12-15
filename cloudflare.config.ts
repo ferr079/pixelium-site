@@ -62,7 +62,6 @@ export default defineConfig({
 			// `cf migrate` ne les reprend pas (wrangler.toml n'en déclarait aucun).
 			HISTORY_KEY: bindings.secret(), // /api/history/record
 			BREACH_FLAGS: bindings.secret(), // /api/breach (CSV)
-			GAME_FLAG: bindings.secret(), // présent en prod au 15/12, plus lu par src/
 		},
 	},
 });
