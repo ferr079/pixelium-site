@@ -44,12 +44,12 @@ jobs:
       - run: npm run build
 
       - name: Assert build artefact
-        run: test -f dist/server/wrangler.json && test -d dist/client
+        run: test -f .cloudflare/output/v1/workers/default/worker.config.json && test -d .cloudflare/output/v1/workers/default/assets && test -f .cloudflare/output/v1/workers/default/bundle/entry.mjs
 
       - name: No secrets in dist
         # Mêmes motifs que .github/workflows/ci.yml (longs exprès : « sk-… » court matche du CSS).
         run: |
-          if grep -rE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE' dist; then
+          if grep -rE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE' .cloudflare/output; then
             echo "Possible secret material in dist" >&2
             exit 1
           fi

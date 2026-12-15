@@ -38,3 +38,6 @@ public/og/
 # other figure on this site is live from the KV, and the freshness guard only
 # checks text, never pixels. Archive them outside the repo instead.
 recordings/
+
+# Sortie de build de @astrojs/cloudflare 15 / cf (Build Output Spec).
+.cloudflare/
