@@ -13,7 +13,7 @@
  * build on choisit ce qui entre — la nav, le footer et les blocs décoratifs
  * restent dehors, ce qui est justement l'écart mesuré ci-dessus.
  *
- *   node scripts/gen-md.mjs            # écrit dist/client/<page>/index.md
+ *   node scripts/gen-md.mjs            # écrit <assets>/<page>/index.md
  *   node scripts/gen-md.mjs --report   # + tableau HTML vs Markdown
  *
  * Pas de dépendance : le HTML traité est celui que ce dépôt produit, son
@@ -25,7 +25,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(root, 'dist', 'client');
+// Assets statiques de la sortie Build Output (@astrojs/cloudflare 15, ex-dist/client).
+const DIST = join(root, '.cloudflare', 'output', 'v1', 'workers', 'default', 'assets');
 const SITE = 'https://pixelium.win';
 const report = process.argv.includes('--report');
 

@@ -5,7 +5,7 @@ import { env } from 'cloudflare:workers';
 
 // --- Rate limiting ---
 
-// perMinute (4) est appliqué par le binding atomique CHAT_RL (wrangler.toml).
+// perMinute (4) est appliqué par le binding atomique CHAT_RL (cloudflare.config.ts).
 const RATE_LIMIT = { perHour: 30 };
 
 async function checkRateLimit(ip: string): Promise<{ allowed: boolean; retryAfter?: number }> {

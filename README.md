@@ -19,7 +19,7 @@ Reads best after: [`/pact`](https://pixelium.win/pact) (the deal), [`/claude`](h
 | AI | Workers AI — conversational CV, BBS terminal, prompt-injection game |
 | CSS | Pure CSS, zero frameworks, zero Tailwind |
 | JS | Vanilla only, no framework — scroll reveal, carousel, `/status` client |
-| CI/CD | GitHub Actions → `wrangler deploy` (~35s) |
+| CI/CD | GitHub Actions → `cf deploy --prebuilt` |
 | Build-time | `git log` per page for SessionImprint · live KV stats baked into the HTML |
 
 ## Pages

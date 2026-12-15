@@ -35,7 +35,7 @@ jobs:
         # Régression possible : le sous-domaine *.workers.dev contourne les
         # protections de la zone pixelium.win (audit sécu Grok #18, P1 —
         # workers_dev était resté actif en prod malgré une config absente).
-        run: grep -qE '^workers_dev\s*=\s*false' wrangler.toml
+        run: grep -qE '^\s*workersDev:\s*false,' cloudflare.config.ts
 
       - run: npm run build
         env:
@@ -46,14 +46,14 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Assert deploy artefact
-        run: test -f dist/server/wrangler.json && test -d dist/client
+        run: test -f .cloudflare/output/v1/workers/default/worker.config.json && test -d .cloudflare/output/v1/workers/default/assets && test -f .cloudflare/output/v1/workers/default/bundle/entry.mjs
 
       - name: No secrets in dist
         run: |
           # Motifs suffisamment longs pour ne pas matcher du texte légitime —
           # `sk-[A-Za-z0-9]` court matchait "mask-image" dans tout le CSS du
           # bundle (repéré en testant localement avant de committer, pas après).
-          if grep -rE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE' dist; then
+          if grep -rE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE' .cloudflare/output; then
             echo "Possible secret material in dist" >&2
             exit 1
           fi

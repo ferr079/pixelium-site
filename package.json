@@ -18,15 +18,15 @@
     "md": "node scripts/gen-md.mjs --report"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.5.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "satori": "^0.65.0",
-    "wrangler": "^4.149.0"
+    "cf": "^1.1.0",
+    "satori": "^0.65.0"
   },
   "overrides": {
     "satori": {

@@ -146,7 +146,7 @@ Un chiffre « sur 24 h » figé au build décrit la journée qui précède le bu
 | `/api/status` | `STATUS_KV` (pixelium-status) | Services UP/DOWN, nodes CPU/RAM, summary |
 | `/api/stats` | `STATS_KV` (pixelium-stats) | Portfolio stats: commits, HTB flags, uptime |
 
-Adapter: `@astrojs/cloudflare` in `astro.config.mjs`. KV bindings in `wrangler.toml`.
+Adapter: `@astrojs/cloudflare` in `astro.config.mjs`. Bindings (KV, D1, AI, rate limit, secrets) in `cloudflare.config.ts` (CLI `cf`, since `@astrojs/cloudflare` 15 — `wrangler.toml` is gone and its presence fails the build). Build output: `.cloudflare/output/v1/`, no longer `dist/`. Offline check: `npx cf deploy --prebuilt --dry-run`.
 Access KV: `import { env } from 'cloudflare:workers'` → `env.STATUS_KV.get('key', { type: 'json' })`.
 
 ## Deploy procedure
@@ -165,7 +165,7 @@ git -C <repo> commit -m "..."   # config globale déjà en place : stephane@pixe
 git -C <repo> push -u origin <type>/<sujet>
 ```
 
-**CI/CD is active.** Le merge sur `main` (Forgejo, `origin`) est poussé par le push-mirror vers GitHub (remote `github`), où GitHub Actions lance `Deploy to Cloudflare Workers` et `Freshness guard`. Aucun `wrangler deploy` manuel. Après un merge : relire `main` (un `merged:true` ne garantit pas que le code y est), attendre les deux workflows, puis vérifier la prod (`node scripts/check-deployed.mjs`).
+**CI/CD is active.** Le merge sur `main` (Forgejo, `origin`) est poussé par le push-mirror vers GitHub (remote `github`), où GitHub Actions lance `Deploy to Cloudflare Workers` et `Freshness guard`. Aucun `cf deploy` manuel. Après un merge : relire `main` (un `merged:true` ne garantit pas que le code y est), attendre les deux workflows, puis vérifier la prod (`node scripts/check-deployed.mjs`).
 
 ## Profiles — real data, do not modify without verification
 

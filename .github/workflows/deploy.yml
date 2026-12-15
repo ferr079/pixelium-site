@@ -32,7 +32,7 @@ jobs:
         # couvre TOUS les déclencheurs, et échoue avant `npm ci` (fail fast).
         # Régression visée : *.workers.dev contourne les protections de la zone
         # pixelium.win (audit sécu Grok #18, P1).
-        run: grep -qE '^workers_dev\s*=\s*false' wrangler.toml
+        run: grep -qE '^\s*workersDev:\s*false,' cloudflare.config.ts
 
       - uses: actions/setup-node@v7
         with:
@@ -54,21 +54,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Assert deploy artefact
-        run: test -f dist/server/wrangler.json && test -d dist/client
+        run: test -f .cloudflare/output/v1/workers/default/worker.config.json && test -d .cloudflare/output/v1/workers/default/assets && test -f .cloudflare/output/v1/workers/default/bundle/entry.mjs
 
       - name: No secrets in dist
         run: |
-          if grep -rE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE' dist; then
+          if grep -rE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE' .cloudflare/output; then
             echo "Possible secret material in dist" >&2
             exit 1
           fi
 
-        # @astrojs/cloudflare v14 scinde la sortie en dist/client (assets) +
-        # dist/server (worker) et génère dist/server/wrangler.json (bindings
-        # fusionnés depuis wrangler.toml + chemins résolus). On déploie cette
-        # config générée — un `wrangler deploy` nu lirait le wrangler.toml racine
-        # (./dist, sans main) et publierait les assets sans le Worker SSR.
-      - run: npx wrangler deploy -c dist/server/wrangler.json
+        # @astrojs/cloudflare 15 (site#256) : config dans cloudflare.config.ts, sortie
+        # au format Build Output dans .cloudflare/output/v1 (assets + bundle du Worker
+        # + worker.config.json). `--prebuilt` déploie cette sortie telle quelle, sans
+        # second build.
+      - run: npx cf deploy --prebuilt
         env:
           # F-003 (infra/homelab-infra#97, fait 2026-06-07) : token scopé `pixelium-site-ci` —
           # Workers Scripts/KV/D1 Write + Workers AI Read + Account Settings Read
