@@ -40,25 +40,25 @@ const codePrompt = `<span class="c-cmt">// What powers this chatbot</span>
   }
 );`;
 
-const codeConfig = `<span class="c-cmt"># wrangler.toml — Cloudflare Workers config</span>
+const codeConfig = `<span class="c-cmt">// cloudflare.config.ts — Cloudflare Workers config</span>
+<span class="c-kw">import</span> { bindings, defineConfig } <span class="c-kw">from</span> <span class="c-str">"cf/config"</span>;
 
-name = <span class="c-str">"pixelium-site"</span>
-compatibility_date = <span class="c-str">"2025-01-01"</span>
-
-[ai]
-binding = <span class="c-str">"AI"</span>
-
-[[kv_namespaces]]
-binding = <span class="c-str">"SESSION"</span>    <span class="c-cmt"># rate limiting</span>
-
-[[kv_namespaces]]
-binding = <span class="c-str">"STATUS_KV"</span>  <span class="c-cmt"># live infra status</span>
-
-[[kv_namespaces]]
-binding = <span class="c-str">"STATS_KV"</span>   <span class="c-cmt"># portfolio stats</span>
-
-[[d1_databases]]
-binding = <span class="c-str">"HISTORY_DB"</span> <span class="c-cmt"># uptime history</span>`;
+<span class="c-kw">export default</span> defineConfig({
+  worker: {
+    name: <span class="c-str">"pixelium-site"</span>,
+    compatibilityDate: <span class="c-str">"2026-10-13"</span>,
+    env: {
+      AI: bindings.ai({}),
+      CHAT_RL: bindings.rateLimit({  <span class="c-cmt">// 4 msg/min per IP</span>
+        simple: { limit: <span class="c-num">4</span>, period: <span class="c-num">60</span> },
+      }),
+      SESSION: bindings.kv({…}),      <span class="c-cmt">// hourly quota</span>
+      STATUS_KV: bindings.kv({…}),    <span class="c-cmt">// live infra status</span>
+      STATS_KV: bindings.kv({…}),     <span class="c-cmt">// portfolio stats</span>
+      HISTORY_DB: bindings.d1({…}),   <span class="c-cmt">// uptime history</span>
+    },
+  },
+});`;
 
 const codeEndpoint = `<span class="c-cmt">// POST /api/chat — unified AI endpoint</span>
 
@@ -119,7 +119,7 @@ const codeEndpoint = `<span class="c-cmt">// POST /api/chat — unified AI endpo
         <div class="code-inner" id="code-inner" style="display:none">
           <div class="code-header">
             <button class="code-tab active" data-tab="prompt">system prompt</button>
-            <button class="code-tab" data-tab="config">wrangler.toml</button>
+            <button class="code-tab" data-tab="config">cloudflare.config.ts</button>
             <button class="code-tab" data-tab="endpoint">endpoint</button>
           </div>
           <pre id="tab-prompt" class="code-block" set:html={codePrompt} />
