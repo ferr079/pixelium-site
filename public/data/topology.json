@@ -27,8 +27,8 @@
     {
       "label": "port1",
       "nodeType": "computer",
-      "hostname": "ASUS X751LD",
-      "ipAddress": "192.168.1.60"
+      "hostname": null,
+      "ipAddress": null
     }
   ],
   "zones": [
@@ -243,8 +243,8 @@
         {
           "label": "draw.io",
           "nodeType": "lxc",
-          "hostname": "drawio.pixelium.internal",
-          "ipAddress": "192.168.1.166"
+          "hostname": null,
+          "ipAddress": null
         },
         {
           "label": "PBS",
@@ -323,8 +323,8 @@
         {
           "label": "Loki",
           "nodeType": "lxc",
-          "hostname": "loki.pixelium.internal",
-          "ipAddress": "192.168.1.240"
+          "hostname": null,
+          "ipAddress": null
         },
         {
           "label": "Homepage",
@@ -443,8 +443,8 @@
   "switch": {
     "label": "Switch XikeStor",
     "nodeType": "switch",
-    "hostname": "SKS3200-8E2X",
-    "ipAddress": "192.168.1.99"
+    "hostname": null,
+    "ipAddress": null
   },
   "switch_uplink": {
     "label": "Router",

@@ -67,7 +67,7 @@ URL slugs are shared between languages (same paths, just `/fr/` prefix).
 
 ## CTF APIs (stats from KV — unified 2026-07-05)
 
-Pages `ctf.astro` (EN + FR) read HTB + Root-Me stats from **`getBuildStats()`** (the KV `/api/stats` blob) — the SAME source as the homepage, fed by the homelab pipeline `kv-push.sh` (Dagu CT 246, ~every 5 min, proper creds/UA/residential IP). Replaced the old per-page build-time API fetches, which 401'd on the CI runner IP and served stale hardcoded fallbacks.
+Pages `ctf.astro` (EN + FR) read HTB + Root-Me stats from **`getBuildStats()`** (the KV `/api/stats` blob) — the SAME source as the homepage, fed by the homelab pipeline `kv-push.sh` (Dagu CT 246, ~every 15 min, proper creds/UA/residential IP). Replaced the old per-page build-time API fetches, which 401'd on the CI runner IP and served stale hardcoded fallbacks.
 - KV keys consumed: `htb_rank`, `htb_ranking`, `htb_system_owns`, `htb_user_owns`, `htb_flags`, `rootme_score`, `rootme_validations`, `rootme_position`, + depuis le 2026-10-03 (panneau KV) `htb_country_rank`, `htb_country_members`, `htb_fortress_flags`, `inv_offensive_tools`. La StatsBar « The numbers » du bas de page a été retirée : elle doublait le panneau.
 - **THM**: no public API — stats hardcoded, update manually after sessions.
 - Fallbacks: `build-stats.ts` FALLBACK snapshot only (if the KV is unreachable at build). The inline `n(key, default)` defaults in `ctf.astro` never render since every key is in the snapshot (2026-10-16).

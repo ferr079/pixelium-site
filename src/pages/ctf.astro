@@ -8,7 +8,7 @@ import { getLangFromUrl, formatNumber } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 // HTB + Root-Me stats — single source of truth: the KV pipeline (homelab kv-push.sh,
-// refreshed ~every 5 min) that also feeds the homepage. Replaces the old per-page
+// refreshed ~every 15 min) that also feeds the homepage. Replaces the old per-page
 // build-time HTB/Root-Me API fetches, which 401'd on the CI runner IP and fell back to
 // stale hardcoded numbers. The inline defaults apply only if the KV is unreachable at build.
 const s = await getBuildStats();
@@ -63,7 +63,7 @@ const builtAt = new Date().toISOString().slice(0, 16).replace('T', ' ');
           <h2>Verified badges</h2>
         </div>
         <div class="layer-content">
-          <p>Independent, dynamically generated badges — pulled directly from HTB and THM servers, updating in real time as St&eacute;phane progresses. Below them, the numbers behind the badges: not a screenshot, but the values the homelab pushes to the site's KV store every ~5 minutes, straight from the platform APIs. No HTB login required to see any of it.</p>
+          <p>Independent, dynamically generated badges — pulled directly from HTB and THM servers, updating in real time as St&eacute;phane progresses. Below them, the numbers behind the badges: not a screenshot, but the values the homelab pushes to the site's KV store every ~15 minutes, straight from the platform APIs. No HTB login required to see any of it.</p>
           <div class="badges-row">
             <img src="https://www.hackthebox.com/badge/image/1161145" alt="Hack The Box badge for Ferr079" class="ctf-badge" loading="lazy" />
             <a href="https://tryhackme.com/p/ferr0" target="_blank" rel="noopener" aria-label="TryHackMe profile">
@@ -103,7 +103,7 @@ const builtAt = new Date().toISOString().slice(0, 16).replace('T', ' ');
                 <div class="kv-cell"><span class="kv-num"><span data-stat="inv_offensive_tools">{offensiveTools}</span></span><span class="kv-label">offensive tools catalogued on the isolated attack VM</span></div>
               </div>
             </div>
-            <p class="kv-source">source: <a href="/api/stats">/api/stats</a> (KV, pushed every ~5 min by the homelab) · baked into this page at build, {builtAt} UTC</p>
+            <p class="kv-source">source: <a href="/api/stats">/api/stats</a> (KV, pushed every ~15 min by the homelab) · baked into this page at build, {builtAt} UTC</p>
           </div>
           <p class="kv-note">Machine and Fortress flags are counted apart on purpose: a machine holds 2 flags, a Fortress 7 to 11 for a single target — adding them up would mean nothing.</p>
         </div>
