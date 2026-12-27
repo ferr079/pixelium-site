@@ -53,7 +53,6 @@ const nodeTitle = (n: { label: string; hostname?: string | null; ipAddress?: str
 <div class="topo-wrap">
   <div class="topo-header">
     <p class="topo-eyebrow">∷ live topology · {topology.total} nodes · exported from Homelable</p>
-    <p class="topo-hint">hover any card for hostname &amp; IP</p>
   </div>
 
   <div class="topo-map">
@@ -162,14 +161,6 @@ const nodeTitle = (n: { label: string; hostname?: string | null; ipAddress?: str
     color: var(--color-accent);
     letter-spacing: 0.08em;
     opacity: 0.85;
-    margin: 0;
-  }
-
-  .topo-hint {
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    color: var(--color-text-muted);
-    opacity: 0.6;
     margin: 0;
   }
 
