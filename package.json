@@ -18,9 +18,9 @@
     "md": "node scripts/gen-md.mjs --report"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.5.0",
+    "astro": "^7.5.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {
